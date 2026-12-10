@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mawero83/google-sre-skills/docs/chaos/schemas/experiment-plan.schema.json",
+  "title": "ChaosExperimentPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "mode",
+    "decision_state",
+    "cuj_id",
+    "hypothesis",
+    "targets",
+    "missing_fields"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "plan_id": { "type": "string" },
+    "plan_hash": { "type": ["string", "null"] },
+    "graph_hash": { "type": ["string", "null"] },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "DRY_ANALYSIS",
+        "ISOLATED_VALIDATION",
+        "NONPROD_EXPERIMENT",
+        "PROD_EXPERIMENT"
+      ]
+    },
+    "decision_state": {
+      "type": "string",
+      "enum": [
+        "READINESS_ONLY",
+        "DRY_READY",
+        "DRY_COMPLETE",
+        "NEEDS_EVIDENCE",
+        "BLOCKED",
+        "PLAN_READY_FOR_EXTERNAL_REVIEW"
+      ]
+    },
+    "cuj_id": { "type": "string" },
+    "hypothesis": {
+      "type": "object",
+      "required": ["statement", "steady_state_sli", "fault_variable"],
+      "properties": {
+        "statement": { "type": "string" },
+        "steady_state_sli": { "type": "string" },
+        "fault_variable": { "type": "string" },
+        "workload": { "type": ["string", "null"] },
+        "bound": { "type": ["string", "null"] },
+        "window": { "type": ["string", "null"] },
+        "recovery_window": { "type": ["string", "null"] }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["resource_id"],
+        "properties": {
+          "resource_id": { "type": "string" },
+          "action": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "predicted_blast_radius": {
+      "type": "object",
+      "properties": {
+        "affected": { "type": "array", "items": { "type": "string" } },
+        "not_affected": { "type": "array", "items": { "type": "string" } },
+        "uncertainties": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "abort_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "action"],
+        "properties": {
+          "name": { "type": "string" },
+          "metric_or_signal": { "type": "string" },
+          "threshold": { "type": "string" },
+          "window": { "type": "string" },
+          "source": { "type": "string" },
+          "action": { "type": "string" }
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "properties": {
+        "network_isolated": { "type": ["boolean", "null"] },
+        "no_prod_credentials": { "type": ["boolean", "null"] },
+        "synthetic_data": { "type": ["boolean", "null"] },
+        "teardown_plan": { "type": ["string", "null"] },
+        "proof_status": {
+          "type": "string",
+          "enum": ["confirmed", "missing", "failed", "not_applicable"]
+        }
+      }
+    },
+    "execution_authorized": {
+      "type": "boolean",
+      "const": false,
+      "description": "Must always be false when emitted by this planning skill."
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

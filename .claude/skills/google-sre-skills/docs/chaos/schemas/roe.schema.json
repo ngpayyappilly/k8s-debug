@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mawero83/google-sre-skills/docs/chaos/schemas/roe.schema.json",
+  "title": "ChaosRulesOfEngagement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "approval_status",
+    "scope",
+    "missing_fields"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "DRY_ANALYSIS",
+        "ISOLATED_VALIDATION",
+        "NONPROD_EXPERIMENT",
+        "PROD_EXPERIMENT"
+      ]
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["draft", "approved", "expired", "missing"]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "expires_at": { "type": "string" },
+        "plan_hash": { "type": "string" },
+        "graph_hash": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accounts", "environments", "allow_resources", "deny_resources"],
+      "properties": {
+        "accounts": { "type": "array", "items": { "type": "string" } },
+        "regions": { "type": "array", "items": { "type": "string" } },
+        "environments": { "type": "array", "items": { "type": "string" } },
+        "clusters": { "type": "array", "items": { "type": "string" } },
+        "namespaces": { "type": "array", "items": { "type": "string" } },
+        "allow_resources": { "type": "array", "items": { "type": "string" } },
+        "deny_resources": { "type": "array", "items": { "type": "string" } },
+        "wildcards_forbidden": { "type": "boolean", "const": true }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_targets": { "type": ["integer", "null"] },
+        "max_target_percent": { "type": ["number", "null"] },
+        "max_duration_seconds": { "type": ["integer", "null"] },
+        "max_parallelism": { "type": ["integer", "null"] },
+        "max_cumulative_exposure": { "type": ["string", "null"] },
+        "cost_cap": { "type": ["string", "null"] }
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "action"],
+        "properties": {
+          "name": { "type": "string" },
+          "metric_or_signal": { "type": "string" },
+          "threshold": { "type": "string" },
+          "window": { "type": "string" },
+          "source": { "type": "string" },
+          "freshness": { "type": "string" },
+          "owner": { "type": "string" },
+          "action": { "type": "string" }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approvers": { "type": "array", "items": { "type": "string" } },
+        "operator": { "type": ["string", "null"] },
+        "oncall_or_ic": { "type": ["string", "null"] },
+        "escalation": { "type": ["string", "null"] },
+        "emergency_stop_authority": { "type": ["string", "null"] }
+      }
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+schema_version: "1.0.0"
+plan_id: PLAN-EXAMPLE
+plan_hash: null
+graph_hash: null
+mode: DRY_ANALYSIS
+decision_state: NEEDS_EVIDENCE
+cuj_id: CUJ-MISSING
+hypothesis:
+  statement: MISSING — ask operator for steady-state SLI and fault variable
+  steady_state_sli: MISSING
+  fault_variable: MISSING
+  workload: null
+  bound: null
+  window: null
+  recovery_window: null
+targets: []
+predicted_blast_radius:
+  affected: []
+  not_affected: []
+  uncertainties:
+    - critical path incomplete
+abort_gates: []
+isolation:
+  network_isolated: null
+  no_prod_credentials: null
+  synthetic_data: null
+  teardown_plan: null
+  proof_status: missing
+execution_authorized: false
+missing_fields:
+  - cuj_id
+  - hypothesis.steady_state_sli
+  - hypothesis.fault_variable
+  - targets
